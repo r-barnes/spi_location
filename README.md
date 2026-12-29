@@ -125,7 +125,7 @@ slight modifications were made for this work so we review the algorithm.
     constrained to be within Antarctica - these result from the optimization
     procedure ignoring whether or not a point is constrained by the coastline).
 11. The circle of inaccessibility is calculated by asking for the nearest
-    coastal point to each SPI and then returning all points within a 30km
+    coastal point to each SPI and then returning all points within a 30m
     annulus whose inner boundary is at that distance. The three innermost
     points at distinct locations represent the circle of inaccessibility.
 12. All the points are sorted by distance and written to CSV.
@@ -155,6 +155,22 @@ ADDv72 Outer  64.8899669821  -83.9040073174  1590.3640236480
 ADDv74 Inner  53.7204104397  -83.6098203200  1179.4002101212
 ADDv74 Outer  64.8900417225  -83.9040120436  1590.3643468821
 ```
+
+For the earlier versions of the ADD, to the nearest 0.001 degrees and 0.1 km:
+```
+Coastline     Longitude  Latitude  Distance from Coast
+ADDv1 Inner      55.088   -82.956               1242.8
+ADDv2 Inner      55.088   -82.956               1242.8
+ADDv3 Inner      55.088   -82.956               1242.8
+ADDv4 Inner      55.088   -82.956               1242.8
+ADDv1 Outer      65.463   -83.924               1591.2
+ADDv2 Outer      65.746   -83.912               1589.2
+ADDv3 Outer      65.746   -83.912               1589.2
+ADDv4 Outer      65.751   -83.930               1588.0
+```
+So the inner pole is the same in ADDv1-5, and it is the outer pole which moves,
+by up to 2.7 km relative to ADDv5. The paper's text appears to have the two the
+other way around.
 
 The Circles of Inaccessibility are approximated by:
 ```
@@ -195,6 +211,9 @@ the @Barnes2019 calculation relies on the GSHHG dataset which divides Antarctica
 in half into two polygons. This line of division is then interpolated (per the
 algorithm) resulting in an inaccurate SPI location. Because the data we use here
 does not have this anomaly the algorithm returns correct results in our case.
+The version of `poi.exe` used here now leaves such lines out. Run on the GSHHG
+data it gives 65.020E 83.897S for the outer pole, close to ours, and 54.966E
+83.698S for the inner one.
 
 
 

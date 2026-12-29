@@ -1,7 +1,6 @@
 from typing import Tuple
 
 import numpy as np
-from numpy.core.numeric import isclose
 import pandas as pd
 
 def is_close(x: float, y: float) -> bool:
@@ -28,7 +27,7 @@ def format_coast_name(df: pd.DataFrame) -> None:
   df["Coastline"] = df["Coastline"].str.replace("_", " ")
   df["Coastline"] = df["Coastline"].str.replace("add", "ADD")
   df["Coastline"] = df["Coastline"].str.replace("outer", "Outer")
-  df["Coastline"] = df["Coastline"].str.replace("Inner", "Inner")
+  df["Coastline"] = df["Coastline"].str.replace("inner", "Inner")
 
 
 
